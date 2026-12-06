@@ -1,11 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>ネオンランナー | 横スクロールアクション</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    ようこそ私のページへ！
+  <main class="game-shell">
+    <header class="page-header">
+      <a class="brand" href="#" aria-label="ネオンランナー ホーム">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>NEON<span class="brand-accent">RUNNER</span></span>
+      </a>
+      <p class="header-note">SIDE-SCROLL ACTION · MVP</p>
+    </header>
+
+    <section class="game-card" aria-label="ネオンランナー ゲーム">
+      <div class="game-topbar">
+        <div>
+          <p class="eyebrow">MISSION 01</p>
+          <h1>ネオンランナー</h1>
+        </div>
+        <div class="objective"><span class="objective-dot"></span>ゲートまで進め</div>
+      </div>
+
+      <div class="game-frame">
+        <canvas id="game" width="960" height="540" aria-label="横スクロールアクションゲーム画面"></canvas>
+        <div class="hud" aria-live="polite">
+          <div class="hud-group">
+            <div class="hud-chip"><span class="hud-icon heart">♥</span><span id="lives">3</span></div>
+            <div class="hud-chip"><span class="hud-icon shard">◆</span><span id="shards">0 / 5</span></div>
+          </div>
+          <div class="hud-chip distance-chip"><span class="hud-icon">➜</span><span id="distance">0 m</span></div>
+        </div>
+
+        <div class="overlay" id="overlay">
+          <div class="overlay-panel">
+            <p class="eyebrow" id="overlay-eyebrow">READY PLAYER ONE</p>
+            <h2 id="overlay-title">ネオンの街を駆け抜けろ。</h2>
+            <p id="overlay-copy">クリスタルを集めて、ゲートを目指そう。</p>
+            <button class="primary-button" id="start-button" type="button">ゲームスタート <span aria-hidden="true">→</span></button>
+            <p class="overlay-hint">PCは <kbd>Enter</kbd> でもスタート</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <div class="control-help">
+          <span class="control-label">CONTROLS</span>
+          <span><kbd>A</kbd><kbd>D</kbd> 移動</span>
+          <span><kbd>Space</kbd> ジャンプ</span>
+          <span><kbd>J</kbd> 攻撃</span>
+        </div>
+        <p class="game-status" id="game-status">クリスタルを集めてゲートへ！</p>
+      </div>
+    </section>
+
+    <div class="touch-controls" aria-label="タッチ操作">
+      <div class="touch-group">
+        <button class="touch-button" type="button" data-control="left" aria-label="左へ移動">←</button>
+        <button class="touch-button" type="button" data-control="right" aria-label="右へ移動">→</button>
+      </div>
+      <div class="touch-group">
+        <button class="touch-button action-button" type="button" data-control="attack" aria-label="攻撃">攻撃</button>
+        <button class="touch-button jump-button" type="button" data-control="jump" aria-label="ジャンプ">ジャンプ</button>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>RUN · JUMP · FIGHT</span>
+      <span>小さな一歩から、ゲームを作ろう。</span>
+    </footer>
+  </main>
 </body>
 </html>
